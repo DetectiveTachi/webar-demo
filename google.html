@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Web AR — Armchair</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#101418;color:#fff}
+h1{font-size:20px;padding:16px 20px 0;margin:0}p{padding:0 20px;color:#b8c0c8}
+model-viewer{width:100%;height:75vh;background:#1a2129}</style></head><body>
+<h1>Armchair — Google Web AR</h1>
+<p>Tap the AR button on the model. This is Google model-viewer with WebXR + Scene Viewer, official setup.</p>
+<model-viewer
+  src="https://detectivetachi.github.io/webar-demo/armchair.glb"
+  alt="Armchair 3D model"
+  ar
+  ar-modes="webxr scene-viewer quick-look"
+  ar-scale="fixed"
+  ar-placement="floor"
+  xr-environment
+  camera-controls
+  auto-rotate
+  shadow-intensity="1"
+  touch-action="pan-y">
+</model-viewer>
+</body></html>

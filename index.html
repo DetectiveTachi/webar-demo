@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web AR Product Demo</title>
-<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <style>
   body{font-family:system-ui,sans-serif;margin:0;background:#101418;color:#f2f2f2}
   header{padding:16px 20px 4px}
@@ -28,8 +28,8 @@
 </header>
 
 <model-viewer id="viewer" src="armchair.glb" alt="3D product model"
-  ar ar-modes="scene-viewer quick-look" ar-scale="fixed"
-  camera-controls auto-rotate shadow-intensity="1" environment-image="neutral">
+  ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" xr-environment
+  camera-controls auto-rotate shadow-intensity="1">
   <button slot="ar-button" id="ar-button">View in your space</button>
 </model-viewer>
 
