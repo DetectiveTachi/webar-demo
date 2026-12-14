@@ -1,90 +1,85 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web AR Product Demo</title>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <style>
-  body{font-family:system-ui,sans-serif;margin:0;background:#101418;color:#f2f2f2}
-  header{padding:16px 20px 4px}
-  h1{font-size:20px;margin:0}
-  p.sub{color:#b8c0c8;margin:6px 0 0;font-size:14px}
-  model-viewer{width:100%;height:62vh;background:#1a2129;--poster-color:transparent}
-  .panel{padding:14px 20px 24px;display:flex;flex-direction:column;gap:14px}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  button{border:1px solid #3a4652;background:#1a2129;color:#f2f2f2;border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer}
-  button.active{background:#2e7d86;border-color:#2e7d86}
-  .swatch{width:38px;height:38px;border-radius:50%;padding:0;border:2px solid #fff3}
-  .price{font-size:18px;font-weight:700}
-  .dims{color:#b8c0c8;font-size:14px}
-  #ar-button{background:#2e7d86;border:none;font-weight:700;padding:14px 20px}
-</style>
-</head>
-<body>
+ body{font-family:system-ui,sans-serif;margin:0;background:#101418;color:#f2f2f2}
+ header{padding:16px 20px 4px}h1{font-size:20px;margin:0}
+ p.sub{color:#b8c0c8;margin:6px 0 0;font-size:14px}
+ model-viewer{width:100%;height:58vh;background:#1a2129;--poster-color:transparent}
+ .panel{padding:14px 20px 24px;display:flex;flex-direction:column;gap:14px}
+ .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+ button{border:1px solid #3a4652;background:#1a2129;color:#f2f2f2;border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer}
+ button.active{background:#2e7d86;border-color:#2e7d86}
+ .swatch{width:38px;height:38px;border-radius:50%;padding:0;border:2px solid #fff3}
+ .swatch.active{border-color:#fff;outline:2px solid #2e7d86}
+ .price{font-size:18px;font-weight:700}.dims{color:#b8c0c8;font-size:14px;line-height:1.5}
+ #ar-button{background:#2e7d86;border:none;font-weight:700;padding:14px 20px;color:#fff;border-radius:999px}
+</style></head><body>
 <header>
-  <h1 id="title">Armchair — view it in your room</h1>
-  <p class="sub">Drag to rotate. Tap “View in your space” to place it at true size with your camera. No app needed.</p>
+ <h1 id="title">Armchair — view it in your room</h1>
+ <p class="sub">Pick a model and colour, then tap “View in your space” to place it at true size. No app needed.</p>
 </header>
 
-<model-viewer id="viewer" src="armchair.glb" alt="3D product model"
-  ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" xr-environment
-  camera-controls auto-rotate shadow-intensity="1">
-  <button slot="ar-button" id="ar-button">View in your space</button>
+<model-viewer id="viewer" src="armchair-teal.glb" alt="3D product model"
+ ar ar-modes="scene-viewer quick-look webxr" ar-scale="fixed" ar-placement="floor" xr-environment
+ camera-controls auto-rotate shadow-intensity="1">
+ <button slot="ar-button" id="ar-button">View in your space</button>
 </model-viewer>
 
 <div class="panel">
-  <div class="row">
-    <button id="btn-chair" class="active">Armchair</button>
-    <button id="btn-perfume">Perfume bottle</button>
-  </div>
-  <div class="row" id="swatches">
-    <span>Fabric:</span>
-    <button class="swatch" data-color="0.15,0.43,0.45,1" style="background:#266e73" aria-label="Teal"></button>
-    <button class="swatch" data-color="0.55,0.36,0.22,1" style="background:#8c5c38" aria-label="Tan"></button>
-    <button class="swatch" data-color="0.35,0.35,0.38,1" style="background:#595961" aria-label="Grey"></button>
-    <button class="swatch" data-color="0.45,0.18,0.22,1" style="background:#732e38" aria-label="Burgundy"></button>
-  </div>
-  <div class="row">
-    <a href="ar.html"><button>✨ Markerless AR (tap floor to place)</button></a>
-    <a href="camera.html"><button>📷 Camera preview (fallback)</button></a>
-  </div>
-  <div>
-    <div class="price" id="price">BHD 145</div>
-    <div class="dims" id="dims">86 × 76 × 93 cm · shown at true size in AR</div>
-  </div>
+ <div class="row">
+  <button id="btn-chair" class="active">🪑 Armchair</button>
+  <button id="btn-perfume">🧴 Perfume bottle</button>
+  <button id="btn-ruler">📏 Show measuring stick</button>
+ </div>
+ <div class="row" id="swatches"></div>
+ <div>
+  <div class="price" id="price">BHD 145</div>
+  <div class="dims" id="dims"></div>
+ </div>
+ <div class="row">
+  <a href="ar.html"><button>✨ Markerless AR</button></a>
+  <a href="camera.html"><button>📷 Camera preview</button></a>
+ </div>
 </div>
 
 <script>
-const viewer = document.getElementById('viewer');
-const products = {
-  chair:  {src:'armchair.glb', title:'Armchair — view it in your room', price:'BHD 145', dims:'86 × 76 × 93 cm · shown at true size in AR', material:'Fabric'},
-  perfume:{src:'perfume.glb',  title:'Perfume — view it on your table', price:'BHD 28',  dims:'12.4 cm tall · shown at true size in AR', material:'Liquid'}
+const viewer=document.getElementById('viewer');
+const products={
+ chair:{title:'Armchair — view it in your room',price:'BHD 145',
+  dims:'Size: <b>86 cm wide × 76 cm deep × 93 cm high</b><br>Measuring stick: 100 cm tall, black marks every 10 cm (long marks at 50 cm and 100 cm).',
+  label:'Fabric:',
+  colors:[['teal','#266e73','Teal'],['tan','#8c5c38','Tan'],['grey','#595961','Grey'],['burgundy','#732e38','Burgundy']]},
+ perfume:{title:'Perfume — view it on your table',price:'BHD 28',
+  dims:'Size: <b>6 cm wide × 12.4 cm high</b><br>Measuring stick: 20 cm tall, black marks every 10 cm.',
+  label:'Liquid:',
+  colors:[['amber','#bf6e24','Amber'],['rose','#d95973','Rose'],['blue','#3373d9','Blue'],['green','#33a659','Green']]}
 };
-let current = 'chair';
-function setProduct(key){
-  current = key;
-  const p = products[key];
-  viewer.src = p.src;
-  document.getElementById('title').textContent = p.title;
-  document.getElementById('price').textContent = p.price;
-  document.getElementById('dims').textContent = p.dims;
-  document.getElementById('btn-chair').classList.toggle('active', key==='chair');
-  document.getElementById('btn-perfume').classList.toggle('active', key==='perfume');
+let current='chair', color='teal', ruler=false;
+function update(){
+ const p=products[current];
+ viewer.src=`${current==='chair'?'armchair':'perfume'}-${color}${ruler?'-ruler':''}.glb`;
+ document.getElementById('title').textContent=p.title;
+ document.getElementById('price').textContent=p.price;
+ document.getElementById('dims').innerHTML=p.dims;
+ document.getElementById('btn-chair').classList.toggle('active',current==='chair');
+ document.getElementById('btn-perfume').classList.toggle('active',current==='perfume');
+ document.getElementById('btn-ruler').classList.toggle('active',ruler);
+ document.getElementById('btn-ruler').textContent=ruler?'📏 Hide measuring stick':'📏 Show measuring stick';
+ const sw=document.getElementById('swatches');
+ sw.innerHTML='<span>'+p.label+'</span>';
+ p.colors.forEach(([name,hex,label])=>{
+   const b=document.createElement('button');
+   b.className='swatch'+(name===color?' active':'');
+   b.style.background=hex;b.title=label;b.setAttribute('aria-label',label);
+   b.onclick=()=>{color=name;update();};
+   sw.appendChild(b);
+ });
 }
-document.getElementById('btn-chair').onclick = () => setProduct('chair');
-document.getElementById('btn-perfume').onclick = () => setProduct('perfume');
-document.querySelectorAll('.swatch').forEach(btn => {
-  btn.onclick = () => {
-    const rgba = btn.dataset.color.split(',').map(Number);
-    const mats = viewer.model?.materials || [];
-    mats.forEach(m => {
-      if (m.name === products[current].material || m.name === 'FabricAccent') {
-        m.pbrMetallicRoughness.setBaseColorFactor(rgba);
-      }
-    });
-  };
-});
-</script>
-</body>
-</html>
+document.getElementById('btn-chair').onclick=()=>{current='chair';color='teal';update();};
+document.getElementById('btn-perfume').onclick=()=>{current='perfume';color='amber';update();};
+document.getElementById('btn-ruler').onclick=()=>{ruler=!ruler;update();};
+update();
+</script></body></html>
