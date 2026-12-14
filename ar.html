@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Markerless AR — Web AR Demo</title>
+<script src="https://cdn.jsdelivr.net/npm/aframe@1.4.2/dist/aframe-master.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@8thwall/xrextras@1/dist/xrextras.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js" data-preload-chunks="slam"></script>
+<style>
+#ui{position:fixed;left:12px;right:12px;bottom:14px;z-index:10;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-family:system-ui,sans-serif}
+#ui button{border:0;border-radius:999px;padding:12px 16px;font-size:15px;font-weight:700;background:#2e7d86;color:#fff}
+#ui button.alt{background:#ffffffdd;color:#111}
+#hint{position:fixed;top:14px;left:14px;right:14px;z-index:10;text-align:center;background:#000a;color:#fff;border-radius:14px;padding:10px 12px;font-family:system-ui,sans-serif;font-size:14px}
+</style>
+<script>
+AFRAME.registerComponent('tap-place',{
+  init:function(){
+    const ground=document.getElementById('ground');
+    const product=document.getElementById('product');
+    ground.addEventListener('click',e=>{
+      const p=e.detail.intersection.point;
+      product.setAttribute('position',{x:p.x,y:0,z:p.z});
+      document.getElementById('hint').textContent='Placed. Drag to move · pinch to resize · twist to rotate. Tap floor to move it there.';
+    });
+  }
+});
+function setProduct(file,scale){
+  const p=document.getElementById('product');
+  p.setAttribute('gltf-model','url('+file+')');
+  p.setAttribute('scale',scale+' '+scale+' '+scale);
+}
+function recenter(){ if(window.XR8&&XR8.XrController) XR8.XrController.recenter(); }
+</script></head><body>
+<div id="hint">Markerless AR: move your phone slowly to scan the floor, then tap the floor to place the product.</div>
+<div id="ui">
+  <button onclick="setProduct('armchair.glb',1)">Armchair</button>
+  <button class="alt" onclick="setProduct('perfume.glb',3)">Perfume</button>
+  <button class="alt" onclick="recenter()">Recenter</button>
+  <a href="camera.html"><button class="alt">Camera preview</button></a>
+</div>
+<a-scene
+  xrweb="allowedDevices: any"
+  xrextras-gesture-detector
+  xrextras-loading
+  xrextras-runtime-error
+  renderer="colorManagement:true"
+  tap-place>
+  <a-assets>
+    <a-asset-item id="chair-model" src="armchair.glb"></a-asset-item>
+  </a-assets>
+  <a-camera position="0 8 8" raycaster="objects: .cantap" cursor="fuse:false; rayOrigin: mouse"></a-camera>
+  <a-entity light="type: ambient; intensity: 1.1"></a-entity>
+  <a-entity light="type: directional; intensity: 1.6; castShadow: true" position="2 6 3"></a-entity>
+  <a-entity id="product"
+    gltf-model="#chair-model"
+    position="0 0 -2"
+    rotation="0 -25 0"
+    scale="1 1 1"
+    class="cantap"
+    xrextras-hold-drag
+    xrextras-two-finger-rotate
+    xrextras-pinch-scale
+    shadow="cast:true"></a-entity>
+  <a-plane id="ground" class="cantap" rotation="-90 0 0" width="60" height="60"
+    material="shader: shadow; opacity: 0.35" shadow="receive:true"></a-plane>
+</a-scene>
+</body></html>
